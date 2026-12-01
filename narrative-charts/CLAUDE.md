@@ -25,6 +25,10 @@ the charts were published as claude.ai artifacts; this is the migrated, standalo
   The JS was written for the claude.ai artifact runtime (`dash.draw(name, {mount, update, unmount})`,
   `dash.data(id)`); a ~40-line shim at the bottom of the page provides those over the JSON files.
   Feel free to refactor into modules; nothing depends on the shim's shape except the page.
+  The timeline has a dock-style lens (`LENS` constants): a fisheye in x with its fixed point under
+  the pointer, plus one global y-mapping that gives rows of characters on screen in beats f-1..f+1
+  more room and squeezes the rest to the edges (dimmed). `draw` builds elements once and registers
+  `later(fn)` updaters that re-position them from the current geometry on each animation frame.
   The sections talk over `window.ncBus` events: `beat` (network -> timeline cursor, knowledge),
   `seek` (timeline click / knowledge slider -> network), `focus` (highlight a character everywhere).
 

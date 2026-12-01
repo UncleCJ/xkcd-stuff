@@ -55,6 +55,12 @@ body { padding: 20px clamp(12px, 3vw, 40px) 60px; }
 .nc-line { fill: none; stroke-width: 3; stroke-linecap: round; transition: opacity .15s; }
 .nc-line.gone { stroke-dasharray: 1 6; stroke-width: 3.4; }
 .nc-halo { fill: none; stroke: var(--color-bg); stroke-width: 12; stroke-linecap: round; cursor: pointer; }
+.nc-lens .nc-squeezed { opacity: .28; }
+.nc-lens text.nc-squeezed { opacity: .1; }
+.nc-lens .nc-far { opacity: .18; }
+.nc-scene, .nc-loc, .nc-note, .nc-name, .nc-mark, .nc-halo { transition: opacity .15s; }
+.nc-lens-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: .95rem; color: var(--color-fg-muted); margin: 0 0 4px; cursor: pointer; }
+.nc-lens-toggle input { accent-color: var(--color-fg); }
 .nc-focus .nc-line { opacity: .1; }
 .nc-focus .nc-line.on { opacity: 1; }
 .nc-focus .nc-name, .nc-focus .nc-mark { opacity: .25; }
@@ -181,8 +187,14 @@ body { padding: 20px clamp(12px, 3vw, 40px) 60px; }
       const tip = document.createElement('div');
       tip.className = 'nc-tip';
       tip.hidden = true;
-      el.append(scroll, tip);
-      const m = { scroll, tip, pinned: null, beat: null };
+      const lensBox = document.createElement('label');
+      lensBox.className = 'nc-lens-toggle';
+      const lensCb = document.createElement('input');
+      lensCb.type = 'checkbox'; lensCb.checked = true;
+      lensBox.append(lensCb, 'magnify the scene under the pointer');
+      el.append(lensBox, scroll, tip);
+      const m = { scroll, tip, pinned: null, beat: null, lensOn: true };
+      lensCb.addEventListener('change', () => { m.lensOn = lensCb.checked; if (!m.lensOn && m.lensRelease) m.lensRelease(); });
       bus.addEventListener('focus', (e) => { if (e.detail.from !== 'chart' && m.focusFn && !m.pinned) m.focusFn(e.detail.c); });
       bus.addEventListener('beat', (e) => { m.beat = e.detail; if (m.markBeat) m.markBeat(m.beat); });
       return m;
@@ -658,7 +670,18 @@ body { padding: 20px clamp(12px, 3vw, 40px) 60px; }
     st.tip.style.left = left + 'px'; st.tip.style.top = top + 'px';
   }
 
+  // ---- the timeline, with a dock-style lens: hovering a beat widens it and its neighbours, and gives
+  // the rows of the characters on screen around it more room, squeezing everyone else to the edges ----
+  const LENS = {
+    M: 4,          // peak horizontal magnification (before renormalising)
+    sigma: 85,     // horizontal reach of the lens, in unmagnified pixels
+    HI: 2.6, LO: 0.25,   // row density for active / squeezed characters
+    bw: 0.8,       // vertical reach around an active row, in rows
+    step: 0.125    // resolution of the vertical mapping, in rows
+  };
+
   function draw(el, m, rows, scenesRaw) {
+    if (m.stopLens) m.stopLens();
     const NS = 'http://www.w3.org/2000/svg';
     const scenes = scenesRaw.map((s) => ({ ...s, beat: +s.beat })).sort((a, b) => a.beat - b.beat);
     const pts = rows.map((r) => ({ ...r, beat: +r.beat, y: +r.y, onscreen: r.onscreen === true || r.onscreen === 'true' }));
@@ -674,28 +697,62 @@ body { padding: 20px clamp(12px, 3vw, 40px) 60px; }
     const colL = [], colR = [];
     let acc = ml;
     weight.forEach((w, t) => { colL[t] = acc; acc += TRANS + MINFLAT + w * k; colR[t] = acc; });
-    const W = acc + mr;
-    const cx = (t) => (colL[t] + colR[t]) / 2;
+    const right = acc, W = acc + mr;
+    const cxB = (t) => (colL[t] + colR[t]) / 2;
     // notes on top: each goes on the first row where it doesn't collide with an earlier one
     const noteRows = [];
     const notes = scenes.filter((sc) => sc.note).map((sc) => {
-      const tx = cx(sc.beat), w = sc.note.length * 7.4;
+      const tx = cxB(sc.beat), w = sc.note.length * 7.4;
       const anchor = tx + w > W - 4 ? 'end' : 'start';
       const x0 = anchor === 'end' ? tx - w : tx, x1 = anchor === 'end' ? tx : tx + w;
       let r = 0;
       while ((noteRows[r] || []).some((o) => x0 < o.x1 + 12 && x1 > o.x0 - 12)) r++;
       (noteRows[r] = noteRows[r] || []).push({ x0, x1 });
-      return { sc, tx, anchor, r };
+      return { sc, anchor, r };
     });
     const mt = 46 + noteRows.length * 22;
     const H = mt + mb + maxY * rowH;
-    const fl = (t) => colL[t] + TRANS / 2, fr = (t) => colR[t] - TRANS / 2;
-    const y = (v) => mt + v * rowH;
+
+    // ---- current geometry: x per column, y per row, both bent by the lens ----
+    const nG = Math.ceil(maxY / LENS.step) + 1;
+    const lens = { h: 0, hT: 0, fx: ml, fxT: ml, beat: -1, raf: 0,
+                   dens: new Float64Array(nG).fill(1), densT: new Float64Array(nG).fill(1), cum: new Float64Array(nG) };
+    const g = { L: colL.slice(), R: colR.slice(), s: new Array(nB).fill(1) };
+    function computeX() {
+      // a fisheye with a fixed point under the pointer: each column gets a density, then the two sides
+      // are rescaled so the chart's ends and the pointer stay where they are (no feedback, no jitter)
+      const fx = lens.fx, h = lens.h;
+      const dn = colL.map((x0, t) => 1 + (LENS.M - 1) * h * Math.exp(-((((x0 + colR[t]) / 2 - fx) / LENS.sigma) ** 2)));
+      const F = [0];
+      for (let t = 0; t < nB; t++) F[t + 1] = F[t] + dn[t] * (colR[t] - colL[t]);
+      const tf = Math.min(nB - 1, d3.bisectRight(colR, fx));
+      const Ff = F[tf] + dn[tf] * (fx - colL[tf]);
+      const aL = Ff > 0 ? (fx - ml) / Ff : 1, aR = F[nB] - Ff > 0 ? (right - fx) / (F[nB] - Ff) : 1;
+      const X = F.map((Fi) => (Fi <= Ff ? ml + aL * Fi : fx + aR * (Fi - Ff)));
+      for (let t = 0; t < nB; t++) { g.L[t] = X[t]; g.R[t] = X[t + 1]; g.s[t] = (X[t + 1] - X[t]) / (colR[t] - colL[t]); }
+    }
+    function computeY() {
+      const d = lens.dens, c = lens.cum;
+      c[0] = 0;
+      for (let i = 1; i < nG; i++) c[i] = c[i - 1] + (d[i - 1] + d[i]) / 2;
+    }
+    const y = (v) => {
+      const c = lens.cum, tot = c[nG - 1];
+      if (!(tot > 0)) return mt + v * rowH;
+      const f = Math.max(0, Math.min(nG - 1, v / LENS.step)), i = Math.min(nG - 2, Math.floor(f));
+      return mt + (maxY * rowH) * (c[i] + (c[i + 1] - c[i]) * (f - i)) / tot;
+    };
+    const fl = (t) => g.L[t] + (TRANS / 2) * g.s[t], fr = (t) => g.R[t] - (TRANS / 2) * g.s[t];
+    const cx = (t) => (g.L[t] + g.R[t]) / 2;
+    const updaters = [];
+    const later = (fn) => { updaters.push(fn); fn(); };
+    computeX(); computeY();
 
     // a line swells with what its character says in that scene (Minard-style)
     const maxSpoken = d3.max(pts, (p) => +p.spoken || 0) || 1;
     const thick = (p) => 2 + 4.5 * Math.sqrt((+p.spoken || 0) / maxSpoken);
     const byChar = d3.group(pts.sort((a, b) => a.beat - b.beat), (p) => p.character);
+    const byBeat = d3.group(pts, (p) => p.beat);
     const chars = [...byChar.keys()].sort((a, b) => byChar.get(a)[0].beat - byChar.get(b)[0].beat || byChar.get(a)[0].y - byChar.get(b)[0].y);
     const at = new Map(pts.map((p) => [p.character + '|' + p.beat, p]));
 
@@ -712,18 +769,22 @@ body { padding: 20px clamp(12px, 3vw, 40px) 60px; }
     // scene columns (hover targets)
     const cols = s.append('g');
     scenes.forEach((sc) => {
-      const x0 = colL[sc.beat], x1 = colR[sc.beat], yb = H - mb + 8, D = mb - 14;
-      cols.append('path').attr('class', 'nc-col' + (sc.beat % 2 ? ' alt' : '')).attr('data-beat', sc.beat)
-        .attr('d', `M${x0},${mt - 16}V${yb}L${x0 - D},${yb + D}H${x1 - D}L${x1},${yb}V${mt - 16}Z`)
+      const yb = H - mb + 8, D = mb - 14;
+      const col = cols.append('path').attr('class', 'nc-col' + (sc.beat % 2 ? ' alt' : '')).attr('data-beat', sc.beat)
         .on('pointermove pointerdown', (ev) => showScene(ev, sc)).on('pointerleave', hide)
         .on('click', () => emit('seek', sc.beat));
+      later(() => {
+        const x0 = g.L[sc.beat], x1 = g.R[sc.beat];
+        col.attr('d', `M${x0},${mt - 16}V${yb}L${x0 - D},${yb + D}H${x1 - D}L${x1},${yb}V${mt - 16}Z`);
+      });
     });
 
     // notes at the top
-    notes.forEach(({ sc, tx, anchor, r }) => {
+    notes.forEach(({ sc, anchor, r }) => {
       const ty = 16 + r * 22;
-      s.append('line').attr('class', 'nc-tick').attr('x1', tx).attr('x2', tx).attr('y1', ty + 5).attr('y2', mt - 20).attr('stroke-dasharray', '3 3');
-      s.append('text').attr('class', 'nc-note').attr('x', tx).attr('y', ty).attr('text-anchor', anchor).text(sc.note);
+      const tick = s.append('line').attr('class', 'nc-tick').attr('y1', ty + 5).attr('y2', mt - 20).attr('stroke-dasharray', '3 3');
+      const txt = s.append('text').attr('class', 'nc-note').attr('data-beat', sc.beat).attr('y', ty).attr('text-anchor', anchor).text(sc.note);
+      later(() => { const tx = cx(sc.beat); tick.attr('x1', tx).attr('x2', tx); txt.attr('x', tx); });
     });
 
     // lines
@@ -736,53 +797,53 @@ body { padding: 20px clamp(12px, 3vw, 40px) 60px; }
       }
       return d;
     };
-    const segs = [];
-    chars.forEach((c) => {
-      const ps = byChar.get(c);
-      ps.forEach((p, i) => segs.push({ c, p, q: ps[i + 1], d: segPath(p, ps[i + 1]) }));
-    });
     // one halo per character, then its segments: crossings get xkcd's white gap, joins get none
     const pointAt = (c, ev) => {
       const r = svg.getBoundingClientRect();
-      const t = Math.min(nB - 1, d3.bisectRight(colR, ev.clientX - r.left));
+      const t = Math.min(nB - 1, d3.bisectRight(g.R, ev.clientX - r.left));
       const ps = byChar.get(c);
       return at.get(c + '|' + t) || (t < ps[0].beat ? ps[0] : ps[ps.length - 1]);
     };
     chars.forEach((c) => {
-      const mine = segs.filter((g) => g.c === c);
-      lines.append('path').attr('class', 'nc-halo').attr('d', mine.map((g) => g.d).join(''))
+      const ps = byChar.get(c);
+      const halo = lines.append('path').attr('class', 'nc-halo').attr('data-c', c)
         .on('pointermove pointerdown', (ev) => showChar(ev, pointAt(c, ev))).on('pointerleave', hide)
         .on('click', () => pin(c));
-      mine.forEach((g) => {
-        lines.append('path').attr('class', 'nc-line' + (g.p.state !== 'alive' ? ' gone' : ''))
-          .attr('d', g.d).attr('data-c', c).style('stroke', COLORS[c] || 'var(--color-fg)').style('pointer-events', 'none')
-          .style('stroke-width', g.p.state !== 'alive' ? null : thick(g.p) + 'px');
+      const paths = ps.map((p) => lines.append('path').attr('class', 'nc-line' + (p.state !== 'alive' ? ' gone' : ''))
+        .attr('data-c', c).style('stroke', COLORS[c] || 'var(--color-fg)').style('pointer-events', 'none')
+        .style('stroke-width', p.state !== 'alive' ? null : thick(p) + 'px'));
+      later(() => {
+        const ds = ps.map((p, i) => segPath(p, ps[i + 1]));
+        halo.attr('d', ds.join(''));
+        paths.forEach((path, i) => path.attr('d', ds[i]));
       });
     });
 
     // scene titles along the bottom
     const titles = s.append('g');
     scenes.forEach((sc) => {
-      const tx = cx(sc.beat) - 12, ty = H - mb + 8;
-      titles.append('text').attr('class', 'nc-scene').attr('transform', `translate(${tx},${ty}) rotate(-45)`)
+      const ty = H - mb + 8;
+      const txt = titles.append('text').attr('class', 'nc-scene').attr('data-beat', sc.beat)
         .attr('text-anchor', 'end').text(sc.title)
         .on('pointermove pointerdown', (ev) => showScene(ev, sc)).on('pointerleave', hide);
+      later(() => txt.attr('transform', `translate(${cx(sc.beat) - 12},${ty}) rotate(-45)`));
     });
 
-    // names at the start of each line
+    // names at the start of each line (placement decided once, on the unbent layout)
     const names = s.append('g'), placed = [];
     chars.forEach((c) => {
       const p = byChar.get(c)[0];
-      let nx = fl(p.beat) - 5, ny = y(p.y) + 4.5, anchor = 'end', box = { x0: nx - c.length * 7.4, x1: nx, y: ny - 4 };
+      let nx = fl(p.beat) - 5, ny = y(p.y) + 4.5, above = false, box = { x0: nx - c.length * 7.4, x1: nx, y: ny - 4 };
       const hits = (b) => placed.some((o) => b.x0 < o.x1 + 4 && b.x1 > o.x0 - 4 && Math.abs(b.y - o.y) < 14);
       if (hits(box)) {                      // no room before the line starts: write the name above it
-        nx = fl(p.beat); ny = y(p.y) - 6; anchor = 'start';
+        nx = fl(p.beat); ny = y(p.y) - 6; above = true;
         box = { x0: nx, x1: nx + c.length * 7.4, y: ny - 4 };
       }
       placed.push(box);
-      names.append('text').attr('class', 'nc-name').attr('data-c', c).attr('x', nx).attr('y', ny)
-        .attr('text-anchor', anchor).style('fill', COLORS[c] || 'var(--color-fg)').text(c).on('click', () => pin(c))
+      const txt = names.append('text').attr('class', 'nc-name').attr('data-c', c)
+        .attr('text-anchor', above ? 'start' : 'end').style('fill', COLORS[c] || 'var(--color-fg)').text(c).on('click', () => pin(c))
         .on('pointermove', (ev) => showChar(ev, p)).on('pointerleave', hide);
+      later(() => txt.attr('x', above ? fl(p.beat) : fl(p.beat) - 5).attr('y', above ? y(p.y) - 6 : y(p.y) + 4.5));
     });
 
     // fade-out tails after a character's last appearance (deaths end sharply)
@@ -790,24 +851,28 @@ body { padding: 20px clamp(12px, 3vw, 40px) 60px; }
     chars.forEach((c, i) => {
       const ps = byChar.get(c), p = ps[ps.length - 1];
       if (p.event === 'dies' || p.event === 'stone') return;
-      const x0 = fr(p.beat), x1 = x0 + TRANS * 1.2, col = COLORS[c] || '#888';
-      const gr = defs.append('linearGradient').attr('id', 'nc-fade-' + i).attr('gradientUnits', 'userSpaceOnUse')
-        .attr('x1', x0).attr('x2', x1).attr('y1', 0).attr('y2', 0);
+      const col = COLORS[c] || '#888';
+      const gr = defs.append('linearGradient').attr('id', 'nc-fade-' + i).attr('gradientUnits', 'userSpaceOnUse').attr('y1', 0).attr('y2', 0);
       gr.append('stop').attr('offset', 0).style('stop-color', col).style('stop-opacity', 1);
       gr.append('stop').attr('offset', 1).style('stop-color', col).style('stop-opacity', 0);
-      lines.append('path').attr('class', 'nc-line' + (p.state !== 'alive' ? ' gone' : '')).attr('data-c', c)
-        .attr('d', `M${x0},${y(p.y)}H${x1}`).style('stroke', `url(#nc-fade-${i})`).style('pointer-events', 'none')
+      const tail = lines.append('path').attr('class', 'nc-line' + (p.state !== 'alive' ? ' gone' : '')).attr('data-c', c)
+        .style('stroke', `url(#nc-fade-${i})`).style('pointer-events', 'none')
         .style('stroke-width', p.state !== 'alive' ? null : thick(p) + 'px');
+      later(() => {
+        const x0 = fr(p.beat), x1 = x0 + TRANS * 1.2 * Math.max(0.4, g.s[p.beat]);
+        gr.attr('x1', x0).attr('x2', x1);
+        tail.attr('d', `M${x0},${y(p.y)}H${x1}`);
+      });
     });
 
     // † for a death, * for a return
     const marks = s.append('g');
     pts.filter((p) => p.event === 'dies' || p.event === 'stone' || p.event === 'returns').forEach((p) => {
       placed.push({ x0: fr(p.beat), x1: fr(p.beat) + 14, y: y(p.y) });
-      marks.append('text').attr('class', 'nc-mark').attr('data-c', p.character)
-        .attr('x', fr(p.beat) + 7).attr('y', y(p.y) + 6).attr('text-anchor', 'middle')
+      const txt = marks.append('text').attr('class', 'nc-mark').attr('data-c', p.character).attr('text-anchor', 'middle')
         .style('fill', COLORS[p.character] || 'var(--color-fg)').text(p.event === 'returns' ? '*' : '†')
         .on('pointermove pointerdown', (ev) => showChar(ev, p)).on('pointerleave', hide);
+      later(() => txt.attr('x', fr(p.beat) + 7).attr('y', y(p.y) + 6));
     });
 
     // location labels where a group arrives somewhere new
@@ -823,8 +888,56 @@ body { padding: 20px clamp(12px, 3vw, 40px) 60px; }
       if (lx + lw > W - 4) lx = W - 4 - lw;
       if (placed.some((b) => lx < b.x1 + 6 && lx + lw > b.x0 - 6 && Math.abs(ly - b.y) < 16)) return;
       placed.push({ x0: lx, x1: lx + lw, y: ly });
-      labels.append('text').attr('class', 'nc-loc').attr('x', lx).attr('y', ly).text(top.location);
+      const txt = labels.append('text').attr('class', 'nc-loc').attr('data-beat', top.beat).attr('data-c', top.character).text(top.location);
+      later(() => txt.attr('x', Math.min(fl(top.beat), W - 4 - lw)).attr('y', y(top.y) - 8));
     });
+
+    // ---- the lens: pointer -> targets, then ease the geometry toward them ----
+    const reducedNow = reduced();
+    function setBeat(f) {
+      if (f === lens.beat) return;
+      lens.beat = f;
+      const near = new Set();
+      if (f >= 0) for (let d = -1; d <= 1; d++) (byBeat.get(f + d) || []).forEach((p) => { if (p.onscreen) near.add(p.character); });
+      // the rows those characters occupy in this beat and the two around it get room; the rest is squeezed
+      const rowsNear = [];
+      near.forEach((c) => { for (let d = -1; d <= 1; d++) { const p = at.get(c + '|' + (f + d)); if (p) rowsNear.push([p.y, d ? 0.8 : 1]); } });
+      for (let i = 0; i < nG; i++) {
+        if (f < 0) { lens.densT[i] = 1; continue; }
+        const v = i * LENS.step;
+        let t = 0;
+        for (const [a, w] of rowsNear) t = Math.max(t, w * Math.exp(-(((v - a) / LENS.bw) ** 2)));
+        lens.densT[i] = LENS.LO + (LENS.HI - LENS.LO) * t;
+      }
+      svg.classList.toggle('nc-lens', f >= 0);
+      svg.querySelectorAll('[data-c]').forEach((n) => n.classList.toggle('nc-squeezed', f >= 0 && !near.has(n.getAttribute('data-c'))));
+      svg.querySelectorAll('.nc-scene, .nc-loc, .nc-note').forEach((n) => n.classList.toggle('nc-far', f >= 0 && Math.abs(+n.getAttribute('data-beat') - f) > 2));
+    }
+    function frame() {
+      const kk = reducedNow ? 1 : 0.2;
+      let moving = false;
+      const ease = (a, b, k2, eps) => { const d = b - a; if (Math.abs(d) > eps) moving = true; return Math.abs(d) > eps ? a + d * k2 : b; };
+      lens.h = ease(lens.h, lens.hT, kk, 0.002);
+      lens.fx = ease(lens.fx, lens.fxT, reducedNow ? 1 : 0.35, 0.3);
+      for (let i = 0; i < nG; i++) lens.dens[i] = ease(lens.dens[i], lens.densT[i], kk, 0.004);
+      computeX(); computeY();
+      updaters.forEach((fn) => fn());
+      lens.raf = moving ? requestAnimationFrame(frame) : 0;
+    }
+    const kick = () => { if (!lens.raf) lens.raf = requestAnimationFrame(frame); };
+    function release() { lens.hT = 0; setBeat(-1); kick(); }
+    svg.addEventListener('pointermove', (ev) => {
+      if (!m.lensOn) return;
+      const x = ev.clientX - svg.getBoundingClientRect().left;
+      if (x < ml || x > right) { release(); return; }
+      if (lens.hT === 0 && lens.h < 0.01) lens.fx = x;   // enter where the pointer is, don't sweep in from afar
+      lens.fxT = x; lens.hT = 1;
+      setBeat(Math.min(nB - 1, d3.bisectRight(colR, x)));  // the fixed point means the base column is the one under the pointer
+      kick();
+    });
+    svg.addEventListener('pointerleave', release);
+    m.lensRelease = release;
+    m.stopLens = () => { if (lens.raf) cancelAnimationFrame(lens.raf); lens.raf = 0; };
 
     function focus(c) {
       svg.classList.toggle('nc-focus', !!c);

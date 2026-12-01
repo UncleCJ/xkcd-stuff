@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """replace_textnodes (-y | --node-values) <yaml file with mappings id: string> (-x | --xml-file) <xml file to be modified>
 
 Outputs the modified XML to stdout.
@@ -11,18 +11,19 @@ from getopt import gnu_getopt
 from getopt import GetoptError
 
 def replace_nodes(node_values, xml_file):
-    y = safe_load(file(node_values, 'r'))
-    x = parse(file(xml_file, 'r'))
+    with open(node_values, encoding='utf-8') as f:
+        y = safe_load(f)
+    x = parse(xml_file)
 
-    for e in x.getiterator():
+    for e in x.iter():
         if ('id' in e.attrib) and (e.attrib['id'] in y):
             e.text = y[e.attrib['id']]
 
-    x.write(sys.stdout, 'utf-8')
+    x.write(sys.stdout.buffer, 'utf-8')
 
 def usage(output=sys.stdout):
-    print >>output, 'Usage:'
-    print >>output, __doc__
+    print('Usage:', file=output)
+    print(__doc__, file=output)
 
 def main(argv=None):
     if argv is None:
@@ -48,8 +49,8 @@ def main(argv=None):
         if node_values is None:
             raise GetoptError('No node values file supplied.')
 
-    except GetoptError, err:
-        print >>sys.stderr, str(err) + '\n'
+    except GetoptError as err:
+        print(str(err) + '\n', file=sys.stderr)
         usage(sys.stderr)
         sys.exit(2)
 

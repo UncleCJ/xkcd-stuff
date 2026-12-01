@@ -1,91 +1,106 @@
+<div align="center">
+
 # Narrative charts
 
-Generated versions of xkcd #657, [Movie Narrative Charts](https://xkcd.com/657/): every character
-is a line, time runs left to right, and lines run together when characters share a scene. Plus two
-networks of the same story: who shares scenes with whom (characters, scenes and places, with a time
-slider), and who knows what (knowledge, belief and intent, with the audience as an actor).
+What if a computer drew xkcd #657, [Movie Narrative Charts](https://xkcd.com/657/)?
 
-Charts so far: *The Lion, the Witch and the Wardrobe* (2005 film, fan transcript) and *The
-Hitchhiker's Guide to the Galaxy* (2005 film, 3rd revised draft screenplay, 2003).
+Every character is a line, time runs left to right, and lines bunch together when characters share a scene.
 
-## Quick start
+</div>
 
-    pip install -r requirements.txt
-    # put the scripts in sources/ as text (see sources/README.md), the font in fonts/ (fonts/README.md)
-    make            # rebuild data/ from annotations/ + sources/
-    make serve      # then open http://localhost:8000/viewer/?film=lww
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/lww_timeline_dark.png">
+  <img alt="Narrative chart of The Lion, the Witch and the Wardrobe: coloured character lines bunching and splitting across 47 scenes, from the Blitz to Narnia and back through the wardrobe" src="docs/img/lww_timeline_light.png">
+</picture>
 
-`data/` is committed, so `make serve` works without the sources.
+<p align="center"><em>The Lion, the Witch and the Wardrobe</em> (2005 film), all 47 scenes.</p>
 
-## Pipeline
+## How to read it
 
-    sources/<film>.txt ──extract──▶ raw scenes ──(hand annotation)──▶ annotations/<film>_beats.json
-                                                                             │
-                                          annotations/<film>_relations.json  │
-                                                         │                   ▼
-                                                         └──────▶ pipeline/build.py ──▶ data/<film>/*.json ──▶ viewer/
+- **Width is screen time.** Each scene is as wide as its share of the script, so the evacuation from London gets room and the stop at Coombe Halt station is a sliver.
+- **Thickness is talk.** A line swells in the scenes where that character speaks.
+- **Bunches are company.** Lines that run together share a scene; lines drifting loosely between bunches are off screen, waiting wherever they were last seen.
+- **Up is elsewhere.** Narnia floats above and England sits below; watch Lucy and Edmund slip up through the wardrobe and back before the others believe them.
+- **Dotted means stone.** † marks a death or a petrification, ✱ a return: Tumnus spends half the film as a statue in the Witch's castle, and Aslan's line goes dotted at the Stone Table until the ✱.
+- **Fading means gone.** A line fades out after the character's last appearance, or stops dead at a death.
 
-1. **Extract** (`pipeline/extract_transcript.py`, `pipeline/extract_screenplay.py`): scenes, and who
-   speaks or is named in each. Transcripts with `Scene:` headings and `Name: line` dialogue, or proper
-   screenplays with numbered scenes and capitalised speaker cues. `make extract-<film>` prints them.
-2. **Annotate** (by hand, model-assisted): turn raw scenes into story beats, a list of groups
-   (place + who) per beat. This is where scenes get split or merged, silent characters added,
-   aliases merged (Tricia is Trillian), deaths and petrifications marked. Format below.
-3. **Layout** (`pipeline/layout.py`): off-screen characters wait together by place; barycenter
-   sweeps order the lines to cut crossings (Narnia/space above England/Earth, groups at the same
-   place kept adjacent); a linear program (scipy HiGHS) places them to minimise total vertical
-   movement, so lines stay straight between moves. Also computes each beat's length (characters of
-   script, used as screen time) and dialogue per character per beat (line thickness).
-4. **Relations** (`pipeline/relations.py`, optional): turns a relation list into the
-   "who knows what" network's rows.
-5. **View** (`viewer/index.html`): a single static page with d3, reading `data/<film>/`.
+## Two films so far
 
-## Annotation formats
+The second is *The Hitchhiker's Guide to the Galaxy* (2005), drawn from the 3rd revised draft of the screenplay. Earth gets demolished early, the mice turn up late, and Deep Thought waits off screen for millions of years.
 
-`annotations/<film>_beats.json`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/hhgg_timeline_dark.png">
+  <img alt="Narrative chart of The Hitchhiker's Guide to the Galaxy: Arthur, Ford, Zaphod and Trillian through the Heart of Gold, Vogsphere and Magrathea" src="docs/img/hhgg_timeline_light.png">
+</picture>
 
-```json
-{
-  "title": "...",
-  "codes": {"L": "Lucy", "T": "Tumnus"},
-  "realms": {"England": ["London", "The Professor's house"]},   // lower realm, drawn at the bottom
-  "upper_realm": "Narnia",
-  "beats": [
-    {"scene": 4, "title": "Lucy meets Tumnus",                     // scene id(s) in the source
-     "groups": [["Lantern Waste", "L T"], ["The Professor's house", "P S E"]],
-     "share": 0.75,                                                // part of a scene split over beats
-     "state": {"T": "stone"},  "dies": "M",  "exit": "MP",         // optional events
-     "moves": {"Heart of Gold": "Z T"},                            // off-screen relocation
-     "note": "Flashback: ..."}                                     // text on top of the chart
-  ]
-}
+## A magnifying glass, like the macOS Dock
+
+Hand-drawn charts can be as big as the paper allows; a screen can't. The interactive viewer has a lens that follows the pointer: the scene under it widens, the characters on screen in it get room to breathe, and everything else squeezes politely toward the edges.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/lww_lens_dark.png">
+  <img alt="The same Narnia chart with the lens over 'Peter and Aslan on the hill': that stretch is widened and the other characters dimmed" src="docs/img/lww_lens_light.png">
+</picture>
+
+## The same story without the clock
+
+Two more views of each film sit under the chart, sharing one time slider.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Who shares scenes with whom.** Characters on the outside, scenes in the middle, places at the centre, pinned like a map. Press play and the web builds itself scene by scene.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/lww_network_dark.png">
+  <img alt="Network of characters, scenes and places halfway through Narnia, at The frozen river" src="docs/img/lww_network_light.png">
+</picture>
+
+</td>
+<td width="50%" valign="top">
+
+**Who knows what.** Arrows for knows, trusts, doubts, suspects, lies to, betrays, wants and fears. Hexagons are ideas ("Narnia is real"), and the eye is you: the audience is a character, so dramatic irony shows up as arrows only the eye has.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/lww_knowledge_dark.png">
+  <img alt="Knowledge network at 'Edmund bound': the White Witch lies to Edmund, Edmund betrays Peter, the audience knows more than anyone" src="docs/img/lww_knowledge_light.png">
+</picture>
+
+</td>
+</tr>
+</table>
+
+My favourite trick is the mystery that turns into a person: the idea "whoever gave Tumnus away" sits on the map, being suspected, until the scene where it *turns out to be* Edmund and merges into him.
+
+## The clever bits
+
+- **Straight lines by linear programming.** Lines are first ordered by barycenter sweeps to cut crossings, then a linear program (scipy's HiGHS) places them so the total vertical movement is as small as possible. Lines stay dead straight until they have somewhere to be.
+- **Screen time from text.** No timestamps in a script, so a scene's width is (characters of script)^0.7. It undersells battle scenes, where a few lines of stage direction can stand for minutes of chaos.
+- **A human in the loop, on purpose.** Extraction from the script is rough; the real work is a hand-annotated (model-assisted) list of story beats, where Tricia gets merged into Trillian, silent characters get added and the Witch's victims get turned to stone.
+- **Made in a chat first.** The charts began as claude.ai artifacts and were then moved into this repo; the viewer still carries a 40-line shim pretending to be the artifact runtime.
+
+## On the drawing board
+
+- *The Illuminatus! Trilogy*: a book with no reliable chronology, where reading order and story order disagree. A chart that morphs between the two.
+- *The Bridge* (Bron/Broen): "the murderer" as an idea that becomes a person at the reveal, and Swedish versus Danish as a line style.
+- TV series without scripts: subtitles for real screen time, with recaps and maybe the video itself to fill in who stands silently in the room.
+- A fixed map of places, like Munroe's Lord of the Rings panel, and handwritten notes on the chart.
+
+## Make your own
+
+The charts are made from committed data, so the viewer runs without the scripts:
+
+```bash
+make serve     # then open http://localhost:8000/viewer/?film=lww
 ```
 
-Places like `Witch's castle (outside)` count as the same place as `Witch's castle` for ordering.
-A line ends after the character's last appearance (fading out), or sharply at a death.
+Charting a new film (finding a script, annotating beats, the file formats) is in [docs/making-charts.md](docs/making-charts.md). Notes for working on the code with Claude Code are in [CLAUDE.md](CLAUDE.md).
 
-`annotations/<film>_relations.json`
+## Prior art
 
-```json
-{
-  "ideas": {"N": "Narnia is real", "BT": "Whoever gave Tumnus away", "AU": "The audience"},
-  "relations": [["E", "betrays", "T", 7, 21, "paraphrased evidence"]],   // from beat, to beat (null = end)
-  "merges": [["BT", "E", 21, "Whoever gave Tumnus away turns out to be Edmund"]]
-}
-```
+Storyline visualisation is a research field: Ogawa & Ma (2010), Tanahashi & Ma (2012), StoryFlow (Liu et al. 2013), Fröschl & Nöllenburg's crossing and wiggle optimisation, PlotThread (2020). Older relatives: Minard's 1869 map of Napoleon's march on Moscow, Priestley's *Chart of Biography* (1765), the Histomap (1931), and every Sankey diagram since.
 
-Relation kinds: knows, trusts, doubts, suspects, lies to, betrays, wants, fears. `AU` is the audience.
+## Licence
 
-`annotations/<film>_film.json`: title, intro and "how it was made" text for the viewer.
-
-## Background
-
-Storyline visualisation research: Ogawa & Ma (2010), Tanahashi & Ma (2012), StoryFlow (Liu et al.
-2013), Fröschl & Nöllenburg's crossing/wiggle optimisation, PlotThread (2020). Relatives: Minard's
-1869 map of Napoleon's Russian campaign, Sankey and alluvial diagrams, Priestley's *Chart of
-Biography* (1765), the Histomap (1931).
-
-## Licences
-
-Same as the repo: CC BY-NC (see ../LICENSE). The scripts in `sources/` and the font in `fonts/` are
-not distributed. Annotation notes are paraphrases, not quotes.
+CC BY-NC 2.5, like xkcd itself (see [../LICENSE](../LICENSE)). The scripts and the xkcd-script font are not redistributed, and the annotation notes are paraphrases, not quotes.

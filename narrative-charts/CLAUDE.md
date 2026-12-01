@@ -10,6 +10,10 @@ the charts were published as claude.ai artifacts; this is the migrated, standalo
     make extract-lww         # raw scene/speaker list for a script
     make serve               # http://localhost:8000/viewer/?film=lww  (fetch needs http, not file://)
 
+The pipeline steps and annotation formats are in `docs/making-charts.md`. README.md is the
+showcase for visitors, not a manual: keep usage there to a couple of lines. After a visible change
+to the viewer, refresh its screenshots with `docs/screenshots.py` (instructions in its docstring).
+
 ## Layout of the code
 
 - `pipeline/extract_transcript.py`: `Scene:` + `Name: line` transcripts (Narnia). ALIASES map names.

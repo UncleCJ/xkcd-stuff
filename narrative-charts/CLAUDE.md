@@ -40,6 +40,23 @@ the charts were published as claude.ai artifacts; this is the migrated, standalo
 - `relations.json`: subject, relation, object, from, to, note, subject_kind, object_kind
   (character/idea/audience). Merges are rows with relation "turns out to be".
 
+## Claude builds the tool; the tool reads the works
+
+The general principle is in the repo-root `CLAUDE.md`. For this project:
+- Producing a chart for a work (scenes, cast, beats, profiles, relations) is usage. The hand-written
+  `annotations/lww_*.json` and `hhgg_*.json` were bootstrapping; from now on treat them as gold
+  data for evaluating the extractor, not as a pattern to repeat for new works.
+- Where judgement is needed, the pipeline calls a model through the API as one bounded stage:
+  deterministic parsing first (cues, headings), then cheap per-chunk extraction (presence, place,
+  one-line summary, first description of new characters), then a few synthesis calls (aliases,
+  beats, spoiler-free profiles, deaths/returns). Its output is the annotation JSON: cached,
+  reviewable, hand-editable; everything after it stays deterministic.
+- In dev sessions, read only small excerpts of a source to design or debug a parser or prompt
+  (e.g. checking a screenplay's character-introduction format); don't ingest whole works.
+- Character profiles (hover text): first description at first appearance, no spoilers about the
+  arc. Screenplays introduce characters in caps in action lines (e.g. hhgg.txt:153), which per-chunk
+  extraction can pick up.
+
 ## Conventions and decisions
 
 - Never commit sources (copyrighted scripts) or the font; data/ holds only derived numbers,

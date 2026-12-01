@@ -1,0 +1,7 @@
+# Scripts and transcripts are copyrighted: keep them local
+sources/*
+!sources/README.md
+# The xkcd-script font is CC BY-NC; download it rather than redistribute (like ../tech-support-cheat-sheet/FONT)
+fonts/*
+!fonts/README.md
+__pycache__/

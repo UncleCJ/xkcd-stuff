@@ -1,0 +1,9 @@
+{
+ "title": "The Hitchhiker’s Guide to the Galaxy",
+ "intro": "A movie narrative chart of the 2005 film as written in its 3rd revised draft (August 2003), after xkcd #657. Time runs left to right, with each scene as wide as its share of the script, and lines that run together are characters sharing a scene. Earth sits at the bottom, until it doesn’t. Characters off screen drift loose from the scenes, and a line fades out after a character’s last appearance; † marks a death. Lines swell when their character speaks, and clicking a scene sends the network below to that moment. Point at a line or a scene for details, and tap a name to follow one character.",
+ "how": [
+  "A Python script read the uploaded screenplay, a production draft with numbered scenes and speaker names in capitals, and listed who speaks or is named in each scene. That list was then hand-annotated into story beats: merging the screenplay’s many short cuts, splitting scenes where characters are in two places, adding silent presences (Trillian’s two mice ride along from the moment they leave her bag), merging aliases (Tricia is Trillian) and marking deaths.",
+  "Two scenes break the timeline: the Islington party is a flashback to Arthur meeting Tricia, and Deep Thought’s first scenes happen millions of years earlier. They are drawn where the film shows them, with a note on top. The layout is the same as for the Narnia chart: barycenter ordering, then a linear program that keeps lines straight. Earth is kept below space. The code is under Sources.",
+  "This is the story as drafted in 2003; the finished film differs in places. Handwriting font: xkcd-script by the IPython community (CC BY-NC 3.0)."
+ ]
+}

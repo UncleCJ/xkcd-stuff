@@ -1,0 +1,594 @@
+{
+ "title": "The Hitchhiker's Guide to the Galaxy (2005 film, 3rd revised draft, 2003)",
+ "codes": {
+  "A": "Arthur",
+  "F": "Ford",
+  "Z": "Zaphod",
+  "T": "Trillian",
+  "M": "Marvin",
+  "P": "Mr. Prosser",
+  "J": "Jeltz",
+  "K": "Kwaltz",
+  "Q": "Questular",
+  "H": "Humma Kavula",
+  "DT": "Deep Thought",
+  "LU": "Lunkwill",
+  "FO": "Fook",
+  "S": "Slartibartfast",
+  "B": "Benjy",
+  "FR": "Frankie"
+ },
+ "realms": {
+  "Earth": [
+   "Arthur's house",
+   "The pub",
+   "Islington party"
+  ]
+ },
+ "upper_realm": "Space",
+ "beats": [
+  {
+   "scene": [
+    2,
+    3,
+    4
+   ],
+   "title": "Arthur wakes up",
+   "groups": [
+    [
+     "Arthur's house",
+     "A"
+    ]
+   ]
+  },
+  {
+   "scene": 5,
+   "title": "The bulldozers",
+   "groups": [
+    [
+     "Arthur's house",
+     "A P F"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    6,
+    7
+   ],
+   "title": "Ford's news at the pub",
+   "groups": [
+    [
+     "The pub",
+     "A F"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    8,
+    9
+   ],
+   "title": "The party where Arthur met Tricia",
+   "groups": [
+    [
+     "Islington party",
+     "A T Z"
+    ]
+   ],
+   "note": "Flashback: Trillian, still called Tricia, leaves with Zaphod"
+  },
+  {
+   "scene": [
+    10,
+    11
+   ],
+   "title": "Back at the pub",
+   "groups": [
+    [
+     "The pub",
+     "A F"
+    ]
+   ],
+   "moves": {
+    "Heart of Gold": "Z T"
+   }
+  },
+  {
+   "scene": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "title": "The Vogons arrive",
+   "groups": [
+    [
+     "Vogon ship",
+     "J"
+    ],
+    [
+     "The pub",
+     "A F"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    21,
+    23,
+    24
+   ],
+   "title": "Hitching a ride",
+   "groups": [
+    [
+     "Vogon ship (quarters)",
+     "A F"
+    ],
+    [
+     "Vogon ship",
+     "J"
+    ]
+   ],
+   "note": "Earth demolished for a hyperspace bypass"
+  },
+  {
+   "scene": [
+    25,
+    26,
+    27
+   ],
+   "title": "Vogon poetry",
+   "groups": [
+    [
+     "Vogon ship",
+     "J A F"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    28,
+    29,
+    30
+   ],
+   "title": "Out of the airlock",
+   "groups": [
+    [
+     "Deep space",
+     "A F"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    31,
+    32
+   ],
+   "title": "Picked up by the Heart of Gold",
+   "groups": [
+    [
+     "Heart of Gold (bay)",
+     "A F"
+    ],
+    [
+     "Heart of Gold",
+     "Z T M"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    34,
+    35
+   ],
+   "title": "The Vogons give chase",
+   "groups": [
+    [
+     "Vogon HQ",
+     "K"
+    ]
+   ]
+  },
+  {
+   "scene": 37,
+   "title": "Marvin fetches the guests",
+   "groups": [
+    [
+     "Heart of Gold (bay)",
+     "A F M"
+    ],
+    [
+     "Heart of Gold",
+     "Z T"
+    ]
+   ]
+  },
+  {
+   "scene": 38,
+   "title": "Zaphod and his two heads",
+   "groups": [
+    [
+     "Heart of Gold",
+     "Z T A F M"
+    ]
+   ]
+  },
+  {
+   "scene": 39,
+   "title": "Questular and Kwaltz",
+   "groups": [
+    [
+     "Vogon HQ",
+     "K Q"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    41,
+    42,
+    43,
+    44
+   ],
+   "title": "Tea, and two mice",
+   "groups": [
+    [
+     "Heart of Gold",
+     "Z F"
+    ],
+    [
+     "Heart of Gold (kitchen)",
+     "T A B FR"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    45,
+    46,
+    48
+   ],
+   "title": "Deep Thought",
+   "groups": [
+    [
+     "Temple of Deep Thought",
+     "DT LU FO"
+    ]
+   ],
+   "note": "Millions of years earlier"
+  },
+  {
+   "scene": [
+    47,
+    49,
+    50
+   ],
+   "title": "The answer is 42",
+   "groups": [
+    [
+     "Heart of Gold",
+     "F Z A T M B FR"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    51,
+    52,
+    53
+   ],
+   "title": "Knitted by improbability",
+   "groups": [
+    [
+     "Heart of Gold",
+     "A Z T F M B FR"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    54,
+    55
+   ],
+   "title": "Request acknowledged",
+   "groups": [
+    [
+     "Vogon HQ",
+     "K Q"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    56,
+    57,
+    58
+   ],
+   "title": "Viltvodle VI",
+   "groups": [
+    [
+     "Viltvodle VI",
+     "A F Z T"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    59,
+    60,
+    61
+   ],
+   "title": "Humma Kavula",
+   "groups": [
+    [
+     "Viltvodle VI (temple)",
+     "H Z A F T"
+    ]
+   ]
+  },
+  {
+   "scene": 62,
+   "title": "Trillian kidnapped",
+   "groups": [
+    [
+     "Viltvodle VI",
+     "A F Z T"
+    ]
+   ]
+  },
+  {
+   "scene": 63,
+   "title": "Taken by the Vogons",
+   "groups": [
+    [
+     "Vogon ship",
+     "T"
+    ],
+    [
+     "Vogon HQ",
+     "K Q"
+    ],
+    [
+     "Heart of Gold",
+     "A F Z M"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    64,
+    65,
+    66,
+    67
+   ],
+   "title": "Arthur takes the wheel",
+   "groups": [
+    [
+     "Heart of Gold (pod)",
+     "A F Z M"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    68,
+    69,
+    70
+   ],
+   "title": "Vogsphere",
+   "groups": [
+    [
+     "Vogsphere",
+     "A F Z M"
+    ],
+    [
+     "Vogcity (prison)",
+     "T"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    71,
+    72,
+    73,
+    74
+   ],
+   "title": "Forms, forms, forms",
+   "groups": [
+    [
+     "Vogcity (offices)",
+     "A F Z"
+    ],
+    [
+     "Vogcity (prison)",
+     "T K Q"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    75,
+    76
+   ],
+   "title": "The slap",
+   "groups": [
+    [
+     "Vogcity (offices)",
+     "T Z A F"
+    ],
+    [
+     "Vogcity (prison)",
+     "K Q"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    77,
+    78,
+    79
+   ],
+   "title": "Escape in the pod",
+   "groups": [
+    [
+     "Vogsphere",
+     "T A M F Z"
+    ],
+    [
+     "Vogcity (offices)",
+     "K Q"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88
+   ],
+   "title": "To Magrathea, and a whale",
+   "groups": [
+    [
+     "Heart of Gold",
+     "Z F A T M B FR"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    89,
+    90,
+    91
+   ],
+   "title": "The rock formation",
+   "groups": [
+    [
+     "Magrathea",
+     "A Z F T M"
+    ]
+   ]
+  },
+  {
+   "scene": 92,
+   "title": "Arthur meets Slartibartfast",
+   "groups": [
+    [
+     "Magrathea",
+     "A M S B FR"
+    ],
+    [
+     "Magrathea (temple)",
+     "Z F T"
+    ]
+   ]
+  },
+  {
+   "scene": 93,
+   "title": "The Vogons follow",
+   "groups": [
+    [
+     "Vogon ship",
+     "K Q"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    94,
+    95,
+    96,
+    98
+   ],
+   "title": "The planet factory",
+   "groups": [
+    [
+     "Magrathea (factory)",
+     "S A"
+    ]
+   ]
+  },
+  {
+   "scene": [
+    97,
+    99,
+    100
+   ],
+   "title": "Deep Thought again",
+   "groups": [
+    [
+     "Magrathea (temple)",
+     "Z F T DT"
+    ]
+   ],
+   "note": "Deep Thought, still there millions of years on"
+  },
+  {
+   "scene": 101,
+   "title": "The fjords",
+   "groups": [
+    [
+     "Magrathea (factory)",
+     "S A"
+    ]
+   ]
+  },
+  {
+   "scene": 102,
+   "title": "Earth Mk II",
+   "groups": [
+    [
+     "Earth Mk II",
+     "A S"
+    ]
+   ]
+  },
+  {
+   "scene": 104,
+   "title": "Dinner with the mice",
+   "groups": [
+    [
+     "Earth Mk II",
+     "A F Z T S B FR"
+    ]
+   ],
+   "dies": "B FR"
+  },
+  {
+   "scene": [
+    105,
+    106,
+    107,
+    108
+   ],
+   "title": "The point-of-view gun",
+   "groups": [
+    [
+     "Earth Mk II",
+     "A T F Z M S K Q"
+    ]
+   ]
+  },
+  {
+   "scene": 109,
+   "title": "So long",
+   "groups": [
+    [
+     "Earth Mk II",
+     "A T F Z M"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+# CLAUDE.md: narrative-charts/
+
+Notes for working on this directory with Claude Code. Started in a claude.ai chat (Dec 2026) where
+the charts were published as claude.ai artifacts; this is the migrated, standalone version.
+
+## Commands
+
+    pip install -r requirements.txt
+    make                     # rebuild data/ (needs sources/*.txt)
+    make extract-lww         # raw scene/speaker list for a script
+    make serve               # http://localhost:8000/viewer/?film=lww  (fetch needs http, not file://)
+
+## Layout of the code
+
+- `pipeline/extract_transcript.py`: `Scene:` + `Name: line` transcripts (Narnia). ALIASES map names.
+- `pipeline/extract_screenplay.py`: numbered-scene screenplays (Hitchhiker's). Repeated scene numbers
+  (CONTINUED pages) are one scene. ALIASES include misspellings found in the draft (FRAHKY, HUMKA).
+- `pipeline/layout.py`: `run(beats_path, transcript)` -> (title, lines, scenes, crossings).
+  `columns` (who is where, off-screen grouping, events), `sweep` (barycenter ordering),
+  `positions_lp` (the LP; `positions` is the older PAV smoother, unused), `beat_lengths`, `beat_speech`.
+- `pipeline/relations.py`: relations annotation -> rows.
+- `pipeline/build.py`: writes `data/<film>/{lines,scenes,relations,film}.json` and `data/films.json`.
+- `viewer/index.html`: one page, three sections, each a "drawing":
+  `chart` (timeline), `network` (characters–scenes–places with slider), `knowledge` (who knows what).
+  The JS was written for the claude.ai artifact runtime (`dash.draw(name, {mount, update, unmount})`,
+  `dash.data(id)`); a ~40-line shim at the bottom of the page provides those over the JSON files.
+  Feel free to refactor into modules; nothing depends on the shim's shape except the page.
+  The sections talk over `window.ncBus` events: `beat` (network -> timeline cursor, knowledge),
+  `seek` (timeline click / knowledge slider -> network), `focus` (highlight a character everywhere).
+
+## Data contracts (data/<film>/)
+
+- `lines.json`: one row per character per beat: character, beat, y, group, location, onscreen,
+  realm, state (alive/stone/dead), event (dies/stone/returns/""), spoken (lines of dialogue).
+- `scenes.json`: beat, title, script_scene, locations, length (chars of script), note.
+- `relations.json`: subject, relation, object, from, to, note, subject_kind, object_kind
+  (character/idea/audience). Merges are rows with relation "turns out to be".
+
+## Conventions and decisions
+
+- Never commit sources (copyrighted scripts) or the font; data/ holds only derived numbers,
+  titles and paraphrases.
+- Annotation is the human-in-the-loop step: extraction is approximate on purpose.
+- Off-screen characters are drawn at full strength but spaced loosely; tight bundles mean "together".
+- † = death or petrification, * = return to life. Lines fade after a character's last appearance.
+- Column width ~ (characters of script)^0.7: text is a proxy for screen time (undersells action).
+- The network pins places to a whole-story layout ("home" positions) so motion stays calm.
+
+## Known issues
+
+- One label overlap in the timeline that a checker kept flagging; likely angled scene titles'
+  bounding boxes, possibly a name/location label pair.
+- Network labels can collide in busy windows ("everything so far").
+- Hitchhiker's has no relations file yet; the knowledge section hides itself.
+
+## Ideas not done yet
+
+- Subtitle files (.srt) for real screen time instead of script length.
+- Fixed geography for the timeline (place order as a soft prior), like Munroe's LotR chart.
+- Earth/England tint and a broken time axis for the "years pass" jumps.
+- xkcd-style handwritten annotations from a list in the beats file.
+- Relations for Hitchhiker's; The Bridge (owner's existing notes; "the murder" and "the unknown
+  murderer" as ideas, merged into the culprit at the reveal).
+- Illuminatus!: segment-level annotation (sentence spans), discourse vs story time, partial order
+  of story time (Allen relations), conflicting versions; views: story curve, morph between reading
+  order and chronology.

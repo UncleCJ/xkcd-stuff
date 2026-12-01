@@ -1,0 +1,582 @@
+[
+{
+"subject": "Lucy",
+"relation": "knows",
+"object": "Narnia is real",
+"from": 4,
+"to": 46,
+"note": "Lucy has been there and met Tumnus",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "The audience",
+"relation": "knows",
+"object": "Narnia is real",
+"from": 4,
+"to": 46,
+"note": "We follow Lucy through the wardrobe",
+"subject_kind": "audience",
+"object_kind": "idea"
+},
+{
+"subject": "Lucy",
+"relation": "trusts",
+"object": "Tumnus",
+"from": 4,
+"to": 46,
+"note": "Lucy befriends Tumnus",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Tumnus",
+"relation": "lies to",
+"object": "Lucy",
+"from": 4,
+"to": 4,
+"note": "Tumnus lures Lucy home to hand her to the Witch, then confesses",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Tumnus",
+"relation": "fears",
+"object": "White Witch",
+"from": 4,
+"to": 22,
+"note": "Tumnus is terrified of the Witch’s police",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Peter",
+"relation": "doubts",
+"object": "Lucy",
+"from": 6,
+"to": 12,
+"note": "Peter thinks Lucy is making it up",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Susan",
+"relation": "doubts",
+"object": "Lucy",
+"from": 6,
+"to": 12,
+"note": "Susan says it is logically impossible",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Edmund",
+"relation": "doubts",
+"object": "Lucy",
+"from": 6,
+"to": 6,
+"note": "Edmund mocks Lucy’s story",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Edmund",
+"relation": "knows",
+"object": "Narnia is real",
+"from": 7,
+"to": 46,
+"note": "Edmund follows Lucy into Narnia",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "White Witch",
+"relation": "lies to",
+"object": "Edmund",
+"from": 7,
+"to": 33,
+"note": "The Witch promises to make Edmund a prince, later a king",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Edmund",
+"relation": "trusts",
+"object": "White Witch",
+"from": 7,
+"to": 17,
+"note": "Edmund believes the Witch’s promises",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Edmund",
+"relation": "wants",
+"object": "Turkish delight",
+"from": 7,
+"to": 18,
+"note": "Enchanted sweets and the promise of more",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Edmund",
+"relation": "betrays",
+"object": "Tumnus",
+"from": 7,
+"to": 21,
+"note": "Edmund tells the Witch that Lucy met a faun called Tumnus",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "The audience",
+"relation": "knows",
+"object": "Edmund",
+"from": 7,
+"to": 46,
+"note": "We see Edmund give Tumnus away",
+"subject_kind": "audience",
+"object_kind": "character"
+},
+{
+"subject": "White Witch",
+"relation": "fears",
+"object": "The prophecy of four thrones",
+"from": 7,
+"to": 43,
+"note": "The Witch is alarmed to hear there are four humans",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Edmund",
+"relation": "lies to",
+"object": "Peter",
+"from": 9,
+"to": 12,
+"note": "Edmund claims he was only playing along with Lucy",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Edmund",
+"relation": "lies to",
+"object": "Susan",
+"from": 9,
+"to": 12,
+"note": "Edmund claims he was only playing along with Lucy",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Professor Kirke",
+"relation": "trusts",
+"object": "Lucy",
+"from": 10,
+"to": 46,
+"note": "If she is neither mad nor lying, she must be telling the truth",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Peter",
+"relation": "knows",
+"object": "Narnia is real",
+"from": 13,
+"to": 46,
+"note": "All four go through the wardrobe",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Susan",
+"relation": "knows",
+"object": "Narnia is real",
+"from": 13,
+"to": 46,
+"note": "All four go through the wardrobe",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Peter",
+"relation": "trusts",
+"object": "Lucy",
+"from": 13,
+"to": 46,
+"note": "Peter has to admit Lucy was right",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Susan",
+"relation": "trusts",
+"object": "Lucy",
+"from": 13,
+"to": 46,
+"note": "Susan has to admit Lucy was right",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Lucy",
+"relation": "suspects",
+"object": "Whoever gave Tumnus away",
+"from": 14,
+"to": 20,
+"note": "Lucy wonders how the Witch found out Tumnus helped her",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Mr. Beaver",
+"relation": "knows",
+"object": "The prophecy of four thrones",
+"from": 15,
+"to": 46,
+"note": "Mr. Beaver tells of the prophecy",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Peter",
+"relation": "knows",
+"object": "The prophecy of four thrones",
+"from": 16,
+"to": 46,
+"note": "The Beavers explain the prophecy",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Susan",
+"relation": "knows",
+"object": "The prophecy of four thrones",
+"from": 16,
+"to": 46,
+"note": "The Beavers explain the prophecy",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Lucy",
+"relation": "knows",
+"object": "The prophecy of four thrones",
+"from": 16,
+"to": 46,
+"note": "The Beavers explain the prophecy",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "The audience",
+"relation": "knows",
+"object": "The prophecy of four thrones",
+"from": 16,
+"to": 46,
+"note": "The Beavers explain the prophecy",
+"subject_kind": "audience",
+"object_kind": "idea"
+},
+{
+"subject": "Peter",
+"relation": "doubts",
+"object": "The prophecy of four thrones",
+"from": 16,
+"to": 27,
+"note": "Peter wants to take the others home",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Edmund",
+"relation": "betrays",
+"object": "Peter",
+"from": 17,
+"to": 31,
+"note": "Edmund slips away to the Witch and gives away his family",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Mr. Beaver",
+"relation": "suspects",
+"object": "Edmund",
+"from": 17,
+"to": 31,
+"note": "Mr. Beaver realises Edmund has been to Narnia before",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Peter",
+"relation": "doubts",
+"object": "Edmund",
+"from": 17,
+"to": 31,
+"note": "Peter is furious with Edmund",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Edmund",
+"relation": "fears",
+"object": "White Witch",
+"from": 18,
+"to": 31,
+"note": "At the castle the Witch shows her true face",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "White Witch",
+"relation": "fears",
+"object": "Aslan",
+"from": 21,
+"to": 33,
+"note": "The Witch demands to know where Aslan is",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Tumnus",
+"relation": "lies to",
+"object": "White Witch",
+"from": 21,
+"to": 21,
+"note": "Tumnus tries to shield Edmund",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Edmund",
+"relation": "lies to",
+"object": "White Witch",
+"from": 21,
+"to": 21,
+"note": "Edmund says he does not know where the others went",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Tumnus",
+"relation": "knows",
+"object": "Edmund",
+"from": 21,
+"to": 46,
+"note": "The Witch tells Tumnus that Edmund turned him in, for sweets",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Peter",
+"relation": "trusts",
+"object": "Aslan",
+"from": 28,
+"to": 46,
+"note": "Peter accepts his part on the hill above Cair Paravel",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Peter",
+"relation": "trusts",
+"object": "Edmund",
+"from": 32,
+"to": 46,
+"note": "The brothers make up",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Edmund",
+"relation": "trusts",
+"object": "Peter",
+"from": 32,
+"to": 46,
+"note": "The brothers make up",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "White Witch",
+"relation": "knows",
+"object": "The Deep Magic",
+"from": 33,
+"to": 46,
+"note": "Every traitor’s blood belongs to the Witch",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Aslan",
+"relation": "knows",
+"object": "The Deep Magic",
+"from": 33,
+"to": 46,
+"note": "Aslan acknowledges the Deep Magic",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "The audience",
+"relation": "knows",
+"object": "The Deep Magic",
+"from": 33,
+"to": 46,
+"note": "We hear the Witch’s claim",
+"subject_kind": "audience",
+"object_kind": "idea"
+},
+{
+"subject": "White Witch",
+"relation": "wants",
+"object": "Edmund",
+"from": 33,
+"to": 33,
+"note": "The Witch claims the traitor’s life",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Aslan",
+"relation": "knows",
+"object": "The deeper magic",
+"from": 33,
+"to": 46,
+"note": "Aslan alone knows what his sacrifice will do",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Susan",
+"relation": "knows",
+"object": "Aslan’s death",
+"from": 34,
+"to": 37,
+"note": "Susan and Lucy watch from hiding",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Lucy",
+"relation": "knows",
+"object": "Aslan’s death",
+"from": 34,
+"to": 37,
+"note": "Susan and Lucy watch from hiding",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "White Witch",
+"relation": "knows",
+"object": "Aslan’s death",
+"from": 34,
+"to": 42,
+"note": "The Witch believes Aslan is dead for good",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "The audience",
+"relation": "knows",
+"object": "Aslan’s death",
+"from": 34,
+"to": 37,
+"note": "We watch the sacrifice",
+"subject_kind": "audience",
+"object_kind": "idea"
+},
+{
+"subject": "Peter",
+"relation": "knows",
+"object": "Aslan’s death",
+"from": 36,
+"to": 42,
+"note": "Peter learns Aslan is gone and must lead",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Edmund",
+"relation": "knows",
+"object": "Aslan’s death",
+"from": 36,
+"to": 42,
+"note": "Peter learns Aslan is gone and must lead",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Edmund",
+"relation": "trusts",
+"object": "Peter",
+"from": 36,
+"to": 46,
+"note": "Aslan believed Peter could lead, and so does Edmund",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Susan",
+"relation": "knows",
+"object": "The deeper magic",
+"from": 38,
+"to": 46,
+"note": "Aslan explains the deeper magic",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Lucy",
+"relation": "knows",
+"object": "The deeper magic",
+"from": 38,
+"to": 46,
+"note": "Aslan explains the deeper magic",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "The audience",
+"relation": "knows",
+"object": "The deeper magic",
+"from": 38,
+"to": 46,
+"note": "Aslan explains the deeper magic",
+"subject_kind": "audience",
+"object_kind": "idea"
+},
+{
+"subject": "White Witch",
+"relation": "fears",
+"object": "Aslan",
+"from": 43,
+"to": 43,
+"note": "Impossible! Aslan is alive",
+"subject_kind": "character",
+"object_kind": "character"
+},
+{
+"subject": "Professor Kirke",
+"relation": "knows",
+"object": "Narnia is real",
+"from": 46,
+"to": 46,
+"note": "The Professor has tried the wardrobe himself",
+"subject_kind": "character",
+"object_kind": "idea"
+},
+{
+"subject": "Whoever gave Tumnus away",
+"relation": "turns out to be",
+"object": "Edmund",
+"from": 21,
+"to": 46,
+"note": "Whoever gave Tumnus away turns out to be Edmund",
+"subject_kind": "idea",
+"object_kind": "character"
+}
+]

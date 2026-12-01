@@ -1,0 +1,568 @@
+{
+ "title": "The Lion, the Witch and the Wardrobe (2005 film)",
+ "codes": {
+  "P": "Peter",
+  "S": "Susan",
+  "E": "Edmund",
+  "L": "Lucy",
+  "MP": "Mrs. Pevensie",
+  "PK": "Professor Kirke",
+  "MM": "Mrs. Macready",
+  "T": "Tumnus",
+  "MB": "Mr. Beaver",
+  "WB": "Mrs. Beaver",
+  "W": "White Witch",
+  "G": "Ginarrbrik",
+  "M": "Maugrim",
+  "F": "Fox",
+  "A": "Aslan",
+  "FC": "Father Christmas",
+  "O": "Oreius",
+  "OT": "Otmin"
+ },
+ "realms": {
+  "England": [
+   "London",
+   "The Professor's house"
+  ]
+ },
+ "beats": [
+  {
+   "scene": 0,
+   "title": "The Blitz",
+   "groups": [
+    [
+     "London",
+     "MP P S E L"
+    ]
+   ]
+  },
+  {
+   "scene": 1,
+   "title": "Evacuation",
+   "groups": [
+    [
+     "London",
+     "MP P S E L"
+    ]
+   ],
+   "exit": "MP"
+  },
+  {
+   "scene": 2,
+   "title": "Coombe Halt station",
+   "groups": [
+    [
+     "The Professor's house",
+     "P S E L MM"
+    ]
+   ]
+  },
+  {
+   "scene": 4,
+   "title": "Hide and seek",
+   "groups": [
+    [
+     "The Professor's house",
+     "P S E L"
+    ]
+   ],
+   "share": 0.25
+  },
+  {
+   "scene": 4,
+   "title": "Lucy meets Tumnus",
+   "groups": [
+    [
+     "Lantern Waste",
+     "L T"
+    ],
+    [
+     "The Professor's house",
+     "P S E"
+    ]
+   ],
+   "share": 0.75
+  },
+  {
+   "scene": 5,
+   "title": "Lucy returns",
+   "groups": [
+    [
+     "Lantern Waste",
+     "L T"
+    ]
+   ]
+  },
+  {
+   "scene": 6,
+   "title": "Nobody believes Lucy",
+   "groups": [
+    [
+     "The Professor's house",
+     "P S E L"
+    ]
+   ]
+  },
+  {
+   "scene": 7,
+   "title": "Edmund meets the Witch",
+   "groups": [
+    [
+     "Narnian woods",
+     "E W G"
+    ],
+    [
+     "Tumnus's home",
+     "L T"
+    ]
+   ],
+   "share": 0.85
+  },
+  {
+   "scene": 7,
+   "title": "Edmund and Lucy at the lamppost",
+   "groups": [
+    [
+     "Lantern Waste",
+     "E L"
+    ]
+   ],
+   "share": 0.15
+  },
+  {
+   "scene": 8,
+   "title": "Edmund denies it",
+   "groups": [
+    [
+     "The Professor's house",
+     "P S E L PK MM"
+    ]
+   ]
+  },
+  {
+   "scene": 9,
+   "title": "The Professor's office",
+   "groups": [
+    [
+     "The Professor's house",
+     "PK P S"
+    ]
+   ]
+  },
+  {
+   "scene": 10,
+   "title": "Cricket",
+   "groups": [
+    [
+     "The Professor's house",
+     "P S E L"
+    ]
+   ]
+  },
+  {
+   "scene": 11,
+   "title": "Hiding from Mrs. Macready",
+   "groups": [
+    [
+     "The Professor's house",
+     "P S E L MM"
+    ]
+   ],
+   "share": 0.6
+  },
+  {
+   "scene": 11,
+   "title": "All four in Narnia",
+   "groups": [
+    [
+     "Lantern Waste",
+     "P S E L"
+    ]
+   ],
+   "share": 0.4
+  },
+  {
+   "scene": 12,
+   "title": "Tumnus's house ransacked",
+   "groups": [
+    [
+     "Tumnus's home",
+     "P S E L"
+    ]
+   ]
+  },
+  {
+   "scene": 13,
+   "title": "Mr. Beaver",
+   "groups": [
+    [
+     "Narnian woods",
+     "P S E L MB"
+    ]
+   ]
+  },
+  {
+   "scene": 15,
+   "title": "The Beavers' dam",
+   "groups": [
+    [
+     "Beavers' dam",
+     "P S E L MB WB"
+    ]
+   ]
+  },
+  {
+   "scene": 16,
+   "title": "Edmund slips away",
+   "groups": [
+    [
+     "Witch's castle",
+     "E"
+    ],
+    [
+     "Witch's castle (outside)",
+     "P S L MB WB"
+    ]
+   ]
+  },
+  {
+   "scene": 17,
+   "title": "Edmund at the Witch's castle",
+   "groups": [
+    [
+     "Witch's castle",
+     "E W M G"
+    ]
+   ]
+  },
+  {
+   "scene": 18,
+   "title": "Wolves at the dam",
+   "groups": [
+    [
+     "Beavers' dam",
+     "P S L MB WB"
+    ],
+    [
+     "Beavers' dam (above)",
+     "M F"
+    ]
+   ]
+  },
+  {
+   "scene": 19,
+   "title": "Around the fire",
+   "groups": [
+    [
+     "Wilderness",
+     "P S L MB WB F"
+    ]
+   ]
+  },
+  {
+   "scene": 20,
+   "title": "The dungeon",
+   "groups": [
+    [
+     "Witch's castle",
+     "E T W G"
+    ]
+   ]
+  },
+  {
+   "scene": 21,
+   "title": "The stone bridge",
+   "groups": [
+    [
+     "Wilderness",
+     "P S L MB WB"
+    ]
+   ]
+  },
+  {
+   "scene": 22,
+   "title": "Tumnus turned to stone",
+   "groups": [
+    [
+     "Witch's castle",
+     "E G W T"
+    ]
+   ],
+   "state": {
+    "T": "stone"
+   }
+  },
+  {
+   "scene": 23,
+   "title": "Father Christmas",
+   "groups": [
+    [
+     "Wilderness",
+     "P S L MB WB FC"
+    ]
+   ],
+   "exit": "FC"
+  },
+  {
+   "scene": 24,
+   "title": "The frozen river",
+   "groups": [
+    [
+     "Wilderness",
+     "P S L MB WB M"
+    ]
+   ]
+  },
+  {
+   "scene": 25,
+   "title": "The waterfall",
+   "groups": [
+    [
+     "Wilderness",
+     "W G E F"
+    ]
+   ],
+   "state": {
+    "F": "stone"
+   },
+   "exit": "F"
+  },
+  {
+   "scene": 26,
+   "title": "Aslan's camp",
+   "groups": [
+    [
+     "Aslan's camp",
+     "P S L MB WB A O"
+    ]
+   ]
+  },
+  {
+   "scene": 27,
+   "title": "Peter and Aslan on the hill",
+   "groups": [
+    [
+     "Aslan's camp",
+     "P A"
+    ],
+    [
+     "Aslan's camp",
+     "S L MB WB O"
+    ]
+   ]
+  },
+  {
+   "scene": 28,
+   "title": "Edmund bound",
+   "groups": [
+    [
+     "Witch's camp",
+     "E G"
+    ]
+   ]
+  },
+  {
+   "scene": 29,
+   "title": "Peter kills Maugrim",
+   "groups": [
+    [
+     "Aslan's camp",
+     "P S L M A O"
+    ]
+   ],
+   "exit": "M",
+   "dies": "M"
+  },
+  {
+   "scene": 30,
+   "title": "Edmund rescued",
+   "groups": [
+    [
+     "Witch's camp",
+     "W OT G E"
+    ]
+   ]
+  },
+  {
+   "scene": 31,
+   "title": "The reconciliation",
+   "groups": [
+    [
+     "Aslan's camp",
+     "E A P S L MB WB O"
+    ]
+   ]
+  },
+  {
+   "scene": 32,
+   "title": "The agreement",
+   "groups": [
+    [
+     "Aslan's camp",
+     "W G OT A P S E L MB WB O"
+    ]
+   ]
+  },
+  {
+   "scene": 33,
+   "title": "The Stone Table",
+   "groups": [
+    [
+     "Stone Table",
+     "A W G OT"
+    ],
+    [
+     "Stone Table (hidden)",
+     "S L"
+    ]
+   ],
+   "state": {
+    "A": "dead"
+   }
+  },
+  {
+   "scene": 34,
+   "title": "Later that night",
+   "groups": [
+    [
+     "Stone Table",
+     "S L A"
+    ]
+   ]
+  },
+  {
+   "scene": 35,
+   "title": "Preparing for battle",
+   "groups": [
+    [
+     "Aslan's camp",
+     "P E O MB WB"
+    ]
+   ]
+  },
+  {
+   "scene": 36,
+   "title": "The battle begins",
+   "groups": [
+    [
+     "Battlefield",
+     "P E O MB W G OT"
+    ]
+   ]
+  },
+  {
+   "scene": 37,
+   "title": "Aslan returns",
+   "groups": [
+    [
+     "Stone Table",
+     "S L A"
+    ]
+   ],
+   "state": {
+    "A": "alive"
+   }
+  },
+  {
+   "scene": 38,
+   "title": "Fall back!",
+   "groups": [
+    [
+     "Battlefield",
+     "P E O MB W G OT"
+    ]
+   ]
+  },
+  {
+   "scene": 39,
+   "title": "Aslan's ride",
+   "groups": [
+    [
+     "On the road",
+     "A S L"
+    ]
+   ]
+  },
+  {
+   "scene": 40,
+   "title": "Oreius falls",
+   "groups": [
+    [
+     "Battlefield",
+     "P E O MB W G OT"
+    ]
+   ],
+   "state": {
+    "O": "stone"
+   },
+   "exit": "OT",
+   "dies": "OT"
+  },
+  {
+   "scene": 41,
+   "title": "Tumnus restored",
+   "groups": [
+    [
+     "Witch's castle",
+     "A S L T"
+    ]
+   ],
+   "state": {
+    "T": "alive"
+   }
+  },
+  {
+   "scene": 42,
+   "title": "The Witch defeated",
+   "groups": [
+    [
+     "Battlefield",
+     "P E O MB A S L T W G"
+    ]
+   ],
+   "state": {
+    "O": "alive"
+   },
+   "exit": "W G",
+   "dies": "W G"
+  },
+  {
+   "scene": 43,
+   "title": "The coronation",
+   "groups": [
+    [
+     "Cair Paravel",
+     "P S E L A T MB WB O"
+    ]
+   ],
+   "exit": "A T MB WB O"
+  },
+  {
+   "scene": 44,
+   "title": "Hunting the White Stag",
+   "groups": [
+    [
+     "Lantern Waste",
+     "P S E L"
+    ]
+   ],
+   "note": "About fifteen Narnian years after the coronation",
+   "share": 0.6
+  },
+  {
+   "scene": 44,
+   "title": "Back through the wardrobe",
+   "groups": [
+    [
+     "The Professor's house",
+     "P S E L PK"
+    ]
+   ],
+   "exit": "P S E L PK MM",
+   "note": "No time has passed in England",
+   "share": 0.4
+  }
+ ],
+ "upper_realm": "Narnia"
+}

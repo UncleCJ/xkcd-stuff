@@ -1,7 +1,7 @@
 """Screenshots of the viewer for the README, light and dark.
 
 With `make serve` running:
-    uv run --with playwright --with pillow python docs/screenshots.py docs/img
+    uv run --group docs python docs/screenshots.py docs/img
 (uses the installed Google Chrome; no browser download).
 """
 import sys

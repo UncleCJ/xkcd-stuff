@@ -1,7 +1,7 @@
 # Narrative charts: xkcd #657-style storyline charts generated from scripts.
 # Put the (non-distributable) scripts in sources/ as plain text first; see sources/README.md.
 
-PY ?= python3
+PY ?= uv run python
 
 default: all
 

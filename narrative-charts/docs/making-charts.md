@@ -5,7 +5,7 @@ How a script becomes a chart, and the files in between. For notes on the code it
 
 ## Running it
 
-    pip install -r requirements.txt
+    uv sync         # Python and dependencies from pyproject.toml/uv.lock (direnv does this on cd)
     # put the scripts in sources/ as text (see sources/README.md), the font in fonts/ (fonts/README.md)
     make            # rebuild data/ from annotations/ + sources/
     make serve      # then open http://localhost:8000/viewer/?film=lww

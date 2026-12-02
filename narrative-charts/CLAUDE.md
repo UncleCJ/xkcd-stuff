@@ -5,7 +5,7 @@ the charts were published as claude.ai artifacts; this is the migrated, standalo
 
 ## Commands
 
-    pip install -r requirements.txt
+    uv sync                  # deps from pyproject.toml + uv.lock; direnv (.envrc) does it on cd
     make                     # rebuild data/ (needs sources/*.txt)
     make extract-lww         # raw scene/speaker list for a script
     make serve               # http://localhost:8000/viewer/?film=lww  (fetch needs http, not file://)
